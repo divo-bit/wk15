@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>말랑말랑 10분 영어 놀이터 (초등 3학년 주제별 코스)</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff9e6 0%, #e8f7ff 100%);
+      --card-bg: #ffffff;
+      --primary: #4f8ef7;
+      --primary-dark: #3572dc;
+      --secondary: #ff9f43;
+      --success: #2ecc71;
+      --soft-yellow: #fff4cc;
+      --soft-blue: #eef5ff;
+      --soft-green: #eafaf1;
+      --soft-pink: #fff0f5;
+      --text-main: #2c3e50;
+      --text-sub: #6c7a89;
+      --shadow: 0 10px 25px rgba(79, 142, 247, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Pretendard', sans-serif;
+    }
+
+    body {
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 3px solid #ffffff;
+    }
+
+    /* 상단 헤더 & 부담 제로 타이머 */
+    .top-bar {
+      background: #f8fbff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #e2ecf9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+
+    .status-pills {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: #ffffff;
+      border: 1.5px solid #dce8f8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill.star {
+      background: var(--soft-yellow);
+      border-color: #ffe082;
+      color: #b7791f;
+    }
+
+    /* 진행률 바 */
+    .progress-wrap {
+      padding: 12px 22px 0;
+      background: #ffffff;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #56ccf2, #4f8ef7);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* 메인 콘텐츠 영역 */
+    .content-area {
+      padding: 24px 22px 28px;
+    }
+
+    /* 시작 화면 */
+    .welcome-box {
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .hero-emoji {
+      font-size: 3.8rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bounce 2.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .welcome-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: #1e3799;
+    }
+
+    .welcome-desc {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* 주제별 미니 코스 선택 카드 그리드 */
+    .theme-section-title {
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .theme-card {
+      background: #ffffff;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(79, 142, 247, 0.14);
+    }
+
+    .theme-card.theme-animals { background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%); }
+    .theme-card.theme-food { background: linear-gradient(180deg, #ffffff 0%, #fff0f3 100%); }
+    .theme-card.theme-feelings { background: linear-gradient(180deg, #ffffff 0%, #eef7ff 100%); }
+    .theme-card.theme-school { background: linear-gradient(180deg, #ffffff 0%, #eefbf3 100%); }
+
+    .theme-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .theme-icon {
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .theme-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #475569;
+    }
+
+    .theme-badge.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .theme-name {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .theme-words {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .flow-guide-strip {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 버튼 스타일 */
+    .btn {
+      border: none;
+      border-radius: 18px;
+      padding: 14px 22px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 0 var(--primary-dark);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #3d82f6;
+    }
+
+    .btn-secondary {
+      background: #ff9f43;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #e67e22;
+    }
+
+    .btn-soft {
+      background: #eef5ff;
+      color: var(--primary-dark);
+      border: 2px solid #cfe2ff;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+    }
+
+    .btn-soft:hover {
+      background: #dcebff;
+    }
+
+    /* 학습 단계 배지 */
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .badge-vocab { background: #e3f2fd; color: #1565c0; }
+    .badge-listen { background: #fff3e0; color: #ef6c00; }
+    .badge-read { background: #e8f5e9; color: #2e7d32; }
+    .badge-grammar { background: #fce4ec; color: #c2185b; }
+    .badge-review { background: #f3e5f5; color: #7b1fa2; }
+    .badge-retry-pocket { background: #fff3cd; color: #9a6700; border: 1.5px solid #ffe082; }
+
+    .question-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* 안심 복습 안내 카드 */
+    .gentle-retry-note {
+      background: #fffbeb;
+      border: 2px dashed #fcd34d;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 어휘 카드 */
+    .vocab-card {
+      background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      border: 2.5px solid #d6e6ff;
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .vocab-emoji {
+      font-size: 5rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .vocab-emoji:hover {
+      transform: scale(1.12);
+    }
+
+    .vocab-word {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #1e3799;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .vocab-phonics {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .vocab-meaning {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #2c3e50;
+      background: #ffffff;
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-top: 4px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+    }
+
+    .audio-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* 선택지 그리드 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 82px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f9ff;
+      transform: translateY(-2px);
+    }
+
+    .option-btn.correct {
+      background: #eafaf1;
+      border-color: #2ecc71;
+      color: #1e8449;
+    }
+
+    .option-btn.retry {
+      background: #fff8e7;
+      border-color: #f39c12;
+      color: #b9770e;
+    }
+
+    .option-emoji {
+      font-size: 2rem;
+    }
+
+    /* 읽기 지문 박스 */
+    .reading-box {
+      background: #f9fbfd;
+      border: 2px solid #dce7f5;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .story-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      border: 1.5px solid #edf2f7;
+    }
+
+    .story-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-en {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1e3799;
+    }
+
+    .story-ko {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-top: 3px;
+      display: none;
+    }
+
+    .story-ko.visible {
+      display: block;
+    }
+
+    /* 문법 조립 블록 */
+    .sentence-slot {
+      min-height: 62px;
+      background: #f8fbff;
+      border: 2.5px dashed #a3c6ff;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .word-chip {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.12s;
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .word-chip.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    /* 부담 완화 도구 바 */
+    .comfort-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px solid #f1f5f9;
+      flex-wrap: wrap;
+    }
+
+    .hint-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    /* 피드백 배너 */
+    .feedback-banner {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback-banner.show {
+      display: flex;
+    }
+
+    .feedback-good {
+      background: #eafaf1;
+      color: #1e8449;
+      border: 2px solid #a9dfbf;
+    }
+
+    .feedback-gentle {
+      background: #fff8e7;
+      color: #b9770e;
+      border: 2px solid #fad7a0;
+    }
+
+    /* 숨쉼 호흡 모달 */
+    .calm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 55, 153, 0.35);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .calm-overlay.open {
+      display: flex;
+    }
+
+    .calm-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px 22px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .breath-circle {
+      width: 110px;
+      height: 110px;
+      margin: 18px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #a3d8ff, #4f8ef7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      animation: breathe 6s infinite ease-in-out;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.85); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* 완료 화면 */
+    .summary-card {
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .medal {
+      font-size: 4.5rem;
+      margin-bottom: 8px;
+    }
+
+    .learned-words-box {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 16px 0 22px;
+      text-align: left;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .word-chip-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .learned-item {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .learned-item:hover {
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 520px) {
+      .theme-grid, .options-grid, .word-chip-list {
+        grid-template-columns: 1fr;
+      }
+      .vocab-word {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 바 -->
+    <div class="top-bar">
+      <div class="brand" onclick="confirmGoHome()" title="주제 선택 화면으로 이동">🌈 10분 영어 놀이터</div>
+      <div class="status-pills">
+        <div class="pill" title="편안하게 진행하는 시간 안내">⏱️ <span id="timerText">10분 코스</span></div>
+        <div class="pill star">⭐ <span id="starCount">0</span></div>
+        <button class="btn-soft" style="padding: 5px 10px; font-size: 0.82rem;" onclick="openCalmModal()">🌿 잠깐 쉬기</button>
+      </div>
+    </div>
+
+    <!-- 진행 바 -->
+    <div class="progress-wrap" id="progressWrap" style="display:none;">
+      <div class="progress-meta">
+        <span id="stepLabel">1단계: 단어 익히기</span>
+        <span id="stepCounter">1 / 12</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- 메인 화면 -->
+    <div class="content-area" id="appContent"></div>
+  </div>
+
+  <!-- 부담 완화용 잠깐 쉬어가기 모달 -->
+  <div class="calm-overlay" id="calmModal">
+    <div class="calm-card">
+      <div style="font-size: 2rem;">🐢</div>
+      <h3 style="margin-top:6px; font-size:1.25rem;">천천히 해도 괜찮아!</h3>
+      <p style="color:#64748b; font-size:0.92rem; margin-top:6px;">
+        틀려도 점수가 깎이지 않아요.<br>동그라미가 커질 때 숨을 들이마시고, 작아질 때 내쉬어 보자.
+      </p>
+      <div class="breath-circle">후~ 하~</div>
+      <button class="btn btn-primary" onclick="closeCalmModal()">마음이 편안해졌어요! 계속하기</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 초등 3학년 교육과정 기반 주제별 코스 데이터 (4개 주제)
+    // ==========================================
+    const COURSES = {
+      animals: {
+        id: 'animals',
+        title: '귀여운 동물 친구들',
+        icon: '🐶',
+        cardClass: 'theme-animals',
+        previewWords: 'dog, rabbit, cat, bird',
+        vocab: [
+          { id: 'dog', word: 'dog', phonics: '[도그]', meaning: '강아지', emoji: '🐶', example: 'It is a cute dog.', exampleKo: '그것은 귀여운 강아지야.' },
+          { id: 'rabbit', word: 'rabbit', phonics: '[래빗]', meaning: '토끼', emoji: '🐰', example: 'Look at the rabbit.', exampleKo: '저 토끼를 봐.' },
+          { id: 'cat', word: 'cat', phonics: '[캣]', meaning: '고양이', emoji: '🐱', example: 'I like my cat.', exampleKo: '나는 내 고양이를 좋아해.' },
+          { id: 'bird', word: 'bird', phonics: '[버드]', meaning: '새', emoji: '🐦', example: 'The bird can fly.', exampleKo: '그 새는 날 수 있어.' }
+        ],
+        listening: [
+          {
+            id: 'animals-l1',
+            audioText: 'It is a rabbit.',
+            prompt: '어떤 동물에 대한 말일까요? 귀 기울여 들어보세요!',
+            hint: '귀가 길고 깡총깡총 뛰는 동물이에요! 🐰',
+            options: [
+              { label: '강아지 (dog)', emoji: '🐶', correct: false },
+              { label: '토끼 (rabbit)', emoji: '🐰', correct: true },
+              { label: '고양이 (cat)', emoji: '🐱', correct: false },
+              { label: '새 (bird)', emoji: '🐦', correct: false }
+            ]
+          },
+          {
+            id: 'animals-l2',
+            audioText: 'Look at the bird.',
+            prompt: '소리를 듣고 알맞은 동물 그림을 골라보세요!',
+            hint: '하늘을 훨훨 날아다니는 작은 친구예요! 🐦',
+            options: [
+              { label: '새 (bird)', emoji: '🐦', correct: true },
+              { label: '토끼 (rabbit)', emoji: '🐰', correct: false },
+              { label: '강아지 (dog)', emoji: '🐶', correct: false },
+              { label: '고양이 (cat)', emoji: '🐱', correct: false }
+            ]
+          }
+        ],
+        reading: {
+          id: 'animals-r1',
+          title: '짧은 이야기 읽기: 숲속 동물 친구들',
+          lines: [
+            { en: 'Hello! Look at the park.', ko: '안녕! 공원을 좀 봐.' },
+            { en: 'It is a white rabbit.', ko: '하얀 토끼 한 마리가 있어.' },
+            { en: 'A small bird is on the tree.', ko: '작은 새 한 마리가 나무 위에 있어.' },
+            { en: 'I love animal friends!', ko: '나는 동물 친구들이 정말 좋아!' }
+          ],
+          question: '나무(tree) 위에 있는 동물은 무엇인가요?',
+          hint: '세 번째 문장에서 tree 앞에 있는 동물 단어를 찾아보세요! 🐦',
+          options: [
+            { label: '새 (bird)', emoji: '🐦', correct: true },
+            { label: '토끼 (rabbit)', emoji: '🐰', correct: false },
+            { label: '강아지 (dog)', emoji: '🐶', correct: false },
+            { label: '고양이 (cat)', emoji: '🐱', correct: false }
+          ]
+        },
+        grammar: [
+          {
+            id: 'animals-g1',
+            instruction: '그림을 보고 알맞은 문장을 조립해 보세요! 🐶',
+            korean: '그것은 강아지예요.',
+            hint: '[그것은 (It) + ~이다 (is) + 한 마리의 강아지 (a dog.)] 순서예요.',
+            words: ['a dog.', 'is', 'It'],
+            answer: ['It', 'is', 'a dog.']
+          },
+          {
+            id: 'animals-g2',
+            instruction: '우리말 뜻에 맞게 단어 블록을 순서대로 눌러보세요! 🐱',
+            korean: '나는 고양이를 좋아해요.',
+            hint: '[나는 (I) + 좋아한다 (like) + 한 마리의 고양이 (a cat.)] 순서로 놓아보세요.',
+            words: ['like', 'a cat.', 'I'],
+            answer: ['I', 'like', 'a cat.']
+          }
+        ]
+      },
+
+      food: {
+        id: 'food',
+        title: '맛있는 간식과 음식',
+        icon: '🍎',
+        cardClass: 'theme-food',
+        previewWords: 'apple, milk, bread, banana',
+        vocab: [
+          { id: 'apple', word: 'apple', phonics: '[애플]', meaning: '사과', emoji: '🍎', example: 'I like an apple.', exampleKo: '나는 사과를 좋아해.' },
+          { id: 'milk', word: 'milk', phonics: '[밀크]', meaning: '우유', emoji: '🥛', example: 'Drink some milk.', exampleKo: '우유를 좀 마셔.' },
+          { id: 'bread', word: 'bread', phonics: '[브레드]', meaning: '빵', emoji: '🍞', example: 'It is soft bread.', exampleKo: '그것은 부드러운 빵이야.' },
+          { id: 'banana', word: 'banana', phonics: '[버내너]', meaning: '바나나', emoji: '🍌', example: 'I eat a banana.', exampleKo: '나는 바나나 하나를 먹어.' }
+        ],
+        listening: [
+          {
+            id: 'food-l1',
+            audioText: 'I like an apple.',
+            prompt: '어떤 음식을 좋아한다고 했나요? 잘 들어보세요!',
+            hint: '빨갛고 아삭아삭 맛있는 과일이에요! 🍎',
+            options: [
+              { label: '사과 (apple)', emoji: '🍎', correct: true },
+              { label: '우유 (milk)', emoji: '🥛', correct: false },
+              { label: '빵 (bread)', emoji: '🍞', correct: false },
+              { label: '바나나 (banana)', emoji: '🍌', correct: false }
+            ]
+          },
+          {
+            id: 'food-l2',
+            audioText: 'Drink some milk.',
+            prompt: '소리를 듣고 알맞은 그림을 골라보세요!',
+            hint: '컵에 담긴 하얗고 고소한 마실 것이에요! 🥛',
+            options: [
+              { label: '빵 (bread)', emoji: '🍞', correct: false },
+              { label: '바나나 (banana)', emoji: '🍌', correct: false },
+              { label: '우유 (milk)', emoji: '🥛', correct: true },
+              { label: '사과 (apple)', emoji: '🍎', correct: false }
+            ]
+          }
+        ],
+        reading: {
+          id: 'food-r1',
+          title: '짧은 이야기 읽기: 즐거운 간식 시간',
+          lines: [
+            { en: 'It is snack time!', ko: '간식 시간이야!' },
+            { en: 'I have bread and milk.', ko: '나는 빵과 우유를 가지고 있어.' },
+            { en: 'My sister has a yellow banana.', ko: '내 여동생은 노란 바나나를 가지고 있어.' },
+            { en: 'Yummy! We are happy.', ko: '맛있다! 우리는 행복해.' }
+          ],
+          question: '여동생(My sister)이 가지고 있는 간식은 무엇인가요?',
+          hint: '세 번째 문장의 노란색(yellow) 과일을 찾아보세요! 🍌',
+          options: [
+            { label: '바나나 (banana)', emoji: '🍌', correct: true },
+            { label: '사과 (apple)', emoji: '🍎', correct: false },
+            { label: '빵 (bread)', emoji: '🍞', correct: false },
+            { label: '우유 (milk)', emoji: '🥛', correct: false }
+          ]
+        },
+        grammar: [
+          {
+            id: 'food-g1',
+            instruction: '우리말 뜻에 맞게 단어 블록을 순서대로 눌러보세요! 🍌',
+            korean: '나는 바나나를 좋아해요.',
+            hint: '[나는 (I) + 좋아한다 (like) + 바나나 하나 (a banana.)] 순서예요.',
+            words: ['a banana.', 'I', 'like'],
+            answer: ['I', 'like', 'a banana.']
+          },
+          {
+            id: 'food-g2',
+            instruction: '그림을 보고 알맞은 문장을 조립해 보세요! 🍞',
+            korean: '그것은 빵이에요.',
+            hint: '[그것은 (It) + ~이다 (is) + 빵 (bread.)] 순서로 만들어 보세요.',
+            words: ['bread.', 'It', 'is'],
+            answer: ['It', 'is', 'bread.']
+          }
+        ]
+      },
+
+      feelings: {
+        id: 'feelings',
+        title: '오늘의 기분과 상태',
+        icon: '😄',
+        cardClass: 'theme-feelings',
+        previewWords: 'happy, sad, hungry, sleepy',
+        vocab: [
+          { id: 'happy', word: 'happy', phonics: '[해피]', meaning: '행복한, 기쁜', emoji: '😄', example: 'I am happy today.', exampleKo: '나는 오늘 기분이 좋아.' },
+          { id: 'sad', word: 'sad', phonics: '[새드]', meaning: '슬픈', emoji: '😢', example: 'Do not be sad.', exampleKo: '슬퍼하지 마.' },
+          { id: 'hungry', word: 'hungry', phonics: '[헝그리]', meaning: '배고픈', emoji: '😋', example: 'I am very hungry.', exampleKo: '나는 매우 배고파.' },
+          { id: 'sleepy', word: 'sleepy', phonics: '[슬리피]', meaning: '졸린', emoji: '😴', example: 'The cat is sleepy.', exampleKo: '그 고양이는 졸려워해.' }
+        ],
+        listening: [
+          {
+            id: 'feelings-l1',
+            audioText: 'I am happy.',
+            prompt: '소리를 듣고 알맞은 표정을 골라보세요!',
+            hint: 'happy는 활짝 웃고 있는 기분 좋은 표정이에요! 😄',
+            options: [
+              { label: '기쁜 표정 (happy)', emoji: '😄', correct: true },
+              { label: '졸린 표정 (sleepy)', emoji: '😴', correct: false },
+              { label: '슬픈 표정 (sad)', emoji: '😢', correct: false },
+              { label: '배고픈 표정 (hungry)', emoji: '😋', correct: false }
+            ]
+          },
+          {
+            id: 'feelings-l2',
+            audioText: 'I am hungry.',
+            prompt: '지금 어떤 상태라고 말하고 있나요?',
+            hint: '꼬르륵! 맛있는 밥이 먹고 싶은 상태예요! 😋',
+            options: [
+              { label: '슬픈 (sad)', emoji: '😢', correct: false },
+              { label: '배고픈 (hungry)', emoji: '😋', correct: true },
+              { label: '행복한 (happy)', emoji: '😄', correct: false },
+              { label: '졸린 (sleepy)', emoji: '😴', correct: false }
+            ]
+          }
+        ],
+        reading: {
+          id: 'feelings-r1',
+          title: '짧은 이야기 읽기: 지수의 하루 기분',
+          lines: [
+            { en: 'Good morning! I am happy.', ko: '좋은 아침! 나는 기분이 좋아.' },
+            { en: 'At noon, I am hungry.', ko: '낮 12시가 되니 나는 배가 고파.' },
+            { en: 'I eat lunch with my friends.', ko: '나는 친구들과 점심을 먹어.' },
+            { en: 'At night, I am sleepy.', ko: '밤이 되니 나는 졸려.' }
+          ],
+          question: '밤(At night)이 되었을 때 지수의 상태는 어떠한가요?',
+          hint: '네 번째 문장의 마지막 단어를 확인해 보세요! 😴',
+          options: [
+            { label: '졸리다 (sleepy)', emoji: '😴', correct: true },
+            { label: '배고프다 (hungry)', emoji: '😋', correct: false },
+            { label: '슬프다 (sad)', emoji: '😢', correct: false },
+            { label: '기쁘다 (happy)', emoji: '😄', correct: false }
+          ]
+        },
+        grammar: [
+          {
+            id: 'feelings-g1',
+            instruction: '우리말 뜻에 맞게 단어 블록을 순서대로 눌러보세요! 😄',
+            korean: '나는 행복해요.',
+            hint: '[나는 (I) + ~이다 (am) + 행복한 (happy.)] 순서로 놓아보세요.',
+            words: ['happy.', 'I', 'am'],
+            answer: ['I', 'am', 'happy.']
+          },
+          {
+            id: 'feelings-g2',
+            instruction: '우리말 뜻에 맞게 단어 블록을 순서대로 눌러보세요! 😋',
+            korean: '나는 배고파요.',
+            hint: '[나는 (I) + ~이다 (am) + 배고픈 (hungry.)] 순서예요.',
+            words: ['hungry.', 'am', 'I'],
+            answer: ['I', 'am', 'hungry.']
+          }
+        ]
+      },
+
+      school: {
+        id: 'school',
+        title: '즐거운 우리 교실',
+        icon: '🏫',
+        cardClass: 'theme-school',
+        previewWords: 'book, pencil, bag, desk',
+        vocab: [
+          { id: 'book', word: 'book', phonics: '[북]', meaning: '책', emoji: '📘', example: 'Open your book.', exampleKo: '책을 펴세요.' },
+          { id: 'pencil', word: 'pencil', phonics: '[펜슬]', meaning: '연필', emoji: '✏️', example: 'I have a pencil.', exampleKo: '나는 연필 한 자루를 가지고 있어.' },
+          { id: 'bag', word: 'bag', phonics: '[백]', meaning: '가방', emoji: '🎒', example: 'It is my bag.', exampleKo: '그것은 내 가방이야.' },
+          { id: 'desk', word: 'desk', phonics: '[데스크]', meaning: '책상', emoji: '🪑', example: 'The book is on the desk.', exampleKo: '책이 책상 위에 있어.' }
+        ],
+        listening: [
+          {
+            id: 'school-l1',
+            audioText: 'Open your book.',
+            prompt: '선생님께서 무엇을 펴라고 하셨나요?',
+            hint: '이야기와 그림이 들어 있는 물건이에요! 📘',
+            options: [
+              { label: '책 (book)', emoji: '📘', correct: true },
+              { label: '가방 (bag)', emoji: '🎒', correct: false },
+              { label: '연필 (pencil)', emoji: '✏️', correct: false },
+              { label: '책상 (desk)', emoji: '🪑', correct: false }
+            ]
+          },
+          {
+            id: 'school-l2',
+            audioText: 'I have a pencil.',
+            prompt: '소리를 듣고 알맞은 학용품을 골라보세요!',
+            hint: '공책에 글씨를 쓸 때 사용하는 학용품이에요! ✏️',
+            options: [
+              { label: '책상 (desk)', emoji: '🪑', correct: false },
+              { label: '가방 (bag)', emoji: '🎒', correct: false },
+              { label: '연필 (pencil)', emoji: '✏️', correct: true },
+              { label: '책 (book)', emoji: '📘', correct: false }
+            ]
+          }
+        ],
+        reading: {
+          id: 'school-r1',
+          title: '짧은 이야기 읽기: 학교 갈 준비 끝!',
+          lines: [
+            { en: 'Look at my school bag.', ko: '내 책가방을 봐.' },
+            { en: 'I put a book in my bag.', ko: '나는 가방 안에 책 한 권을 넣어.' },
+            { en: 'I put two pencils in my bag.', ko: '나는 가방 안에 연필 두 자루를 넣어.' },
+            { en: 'Let us go to school!', ko: '우리 함께 학교에 가자!' }
+          ],
+          question: '가방 안에 연필(pencils)을 몇 자루 넣었나요?',
+          hint: '세 번째 문장에서 pencils 앞의 숫자 단어(two)를 확인해 보세요!',
+          options: [
+            { label: '두 자루 (two)', emoji: '✌️', correct: true },
+            { label: '한 자루 (one)', emoji: '☝️', correct: false },
+            { label: '세 자루 (three)', emoji: '🤟', correct: false },
+            { label: '네 자루 (four)', emoji: '🍀', correct: false }
+          ]
+        },
+        grammar: [
+          {
+            id: 'school-g1',
+            instruction: '그림을 보고 알맞은 문장을 조립해 보세요! 🎒',
+            korean: '그것은 가방이에요.',
+            hint: '[그것은 (It) + ~이다 (is) + 가방 하나 (a bag.)] 순서예요.',
+            words: ['a bag.', 'is', 'It'],
+            answer: ['It', 'is', 'a bag.']
+          },
+          {
+            id: 'school-g2',
+            instruction: '우리말 뜻에 맞게 단어 블록을 순서대로 눌러보세요! 📘',
+            korean: '나는 책 한 권을 가지고 있어요.',
+            hint: '[나는 (I) + 가지고 있다 (have) + 책 한 권 (a book.)] 순서로 만들어 보세요.',
+            words: ['have', 'a book.', 'I'],
+            answer: ['I', 'have', 'a book.']
+          }
+        ]
+      }
+    };
+
+    // ==========================================
+    // 2. 완료한 주제 코스 배지 저장
+    // ==========================================
+    const COMPLETED_KEY = 'elem3_completed_courses_v1';
+
+    function loadCompletedCourses() {
+      try {
+        return JSON.parse(localStorage.getItem(COMPLETED_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markCourseCompleted(courseId) {
+      const list = loadCompletedCourses();
+      if (!list.includes(courseId)) {
+        list.push(courseId);
+        localStorage.setItem(COMPLETED_KEY, JSON.stringify(list));
+      }
+    }
+
+    // ==========================================
+    // 3. 음성 합성 (TTS) - 보통 / 천천히 속도 지원
+    // ==========================================
+    function speakEnglish(text, rate = 0.92) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      utter.pitch = 1.08;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==========================================
+    // 4. 세션 흐름 및 '틀린 문제 안심 바구니' 상태 관리
+    // ==========================================
+    let activeCourseId = 'animals';
+    let sessionSteps = [];
+    let currentStepIndex = 0;
+    let stars = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let selectedGrammarWords = [];
+    let currentMode = 'home';
+
+    // 1~4단계 도중 한 번이라도 틀린 문제를 중복 없이 담아두는 안심 복습 바구니
+    let missedSteps = [];
+
+    function recordMissedStep(stepObj) {
+      const stepId = stepObj.data.id;
+      const alreadyExists = missedSteps.some(item => item.data.id === stepId);
+      if (!alreadyExists) {
+        // 원본 데이터를 복사해서 저장
+        missedSteps.push({
+          type: stepObj.type,
+          data: JSON.parse(JSON.stringify(stepObj.data))
+        });
+      }
+    }
+
+    function buildSessionSteps(courseId) {
+      const course = COURSES[courseId];
+      const steps = [];
+
+      // 1단계: 핵심 단어 4개 익히기 (이모지 + 소리 + 예문)
+      course.vocab.forEach(item => {
+        steps.push({ type: 'vocab', stageName: `1단계: [${course.title}] 단어 익히기`, data: item });
+      });
+
+      // 2단계: 귀 기울여 듣기 놀이 (2문제)
+      course.listening.forEach(q => {
+        steps.push({ type: 'listen', stageName: `2단계: [${course.title}] 듣기 놀이`, data: q });
+      });
+
+      // 3단계: 짧은 영어 이야기 읽기 (1지문)
+      steps.push({ type: 'read', stageName: `3단계: [${course.title}] 이야기 읽기`, data: course.reading });
+
+      // 4단계: 영어 문장 블록 조립 (2문제)
+      course.grammar.forEach(g => {
+        steps.push({ type: 'grammar', stageName: `4단계: [${course.title}] 문장 블록 조립`, data: g });
+      });
+
+      // 5단계: 기억 튼튼 확인 (3슬롯 - 진행 중 틀린 문제가 생기면 그 문제들로 자동 교체됨!)
+      const defaultReviewTargets = course.vocab.slice(0, 3);
+      defaultReviewTargets.forEach((item, idx) => {
+        const options = [...course.vocab].sort(() => Math.random() - 0.5);
+        steps.push({
+          type: 'session_review',
+          stageName: `5단계: [${course.title}] 기억 튼튼 확인`,
+          data: { target: item, options, reviewOrder: idx + 1 }
+        });
+      });
+
+      return steps;
+    }
+
+    // 5단계 진입 직전, 틀린 문제(missedSteps)가 있다면 5단계 슬롯에 우선 배치
+    function injectMissedStepsIntoFinalStage() {
+      if (missedSteps.length === 0) return;
+
+      const course = COURSES[activeCourseId];
+      const finalStartIndex = 9; // 0~3(어휘), 4~5(듣기), 6(읽기), 7~8(문법) -> 9~11(5단계 복습 3슬롯)
+
+      // 기존 5단계 기본 단어 복습 카드 보관
+      const fallbackVocabReviews = sessionSteps.slice(finalStartIndex);
+      const updatedFinalSteps = [];
+
+      // 틀린 문제들을 먼저 배치 (최대 3개)
+      const toReview = missedSteps.slice(0, 3);
+      toReview.forEach((mStep, idx) => {
+        updatedFinalSteps.push({
+          type: mStep.type,
+          isRetryReview: true, // 안심 복습 배지 표시용 플래그
+          stageName: `5단계: 아까 헷갈린 문제 다시 도전 (${idx + 1}/3)`,
+          data: mStep.data
+        });
+      });
+
+      // 남은 슬롯(3 - 틀린 문제 수)은 기존 단어 기억 확인으로 자연스럽게 채움
+      let fallbackIdx = 0;
+      while (updatedFinalSteps.length < 3 && fallbackIdx < fallbackVocabReviews.length) {
+        const fb = fallbackVocabReviews[fallbackIdx];
+        fb.stageName = `5단계: [${course.title}] 기억 튼튼 확인 (${updatedFinalSteps.length + 1}/3)`;
+        fb.data.reviewOrder = updatedFinalSteps.length + 1;
+        updatedFinalSteps.push(fb);
+        fallbackIdx++;
+      }
+
+      sessionSteps.splice(finalStartIndex, 3, ...updatedFinalSteps);
+    }
+
+    function addStar(amount = 1) {
+      stars += amount;
+      document.getElementById('starCount').textContent = stars;
+    }
+
+    function startTimer() {
+      startTime = Date.now();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+        const min = Math.floor(elapsedSec / 60);
+        const sec = elapsedSec % 60;
+        document.getElementById('timerText').textContent = `${min}분 ${sec < 10 ? '0' : ''}${sec}초째 학습 중`;
+      }, 1000);
+    }
+
+    // ==========================================
+    // 5. 화면 렌더링 함수들
+    // ==========================================
+    function renderHome() {
+      currentMode = 'home';
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('timerText').textContent = '10분 코스';
+      document.getElementById('progressWrap').style.display = 'none';
+
+      const completedList = loadCompletedCourses();
+
+      const themeCardsHtml = Object.values(COURSES).map(course => {
+        const isDone = completedList.includes(course.id);
+        return `
+          <div class="theme-card ${course.cardClass}" onclick="startCourse('${course.id}')">
+            <div>
+              <div class="theme-top">
+                <span class="theme-icon">${course.icon}</span>
+                <span class="theme-badge ${isDone ? 'done' : ''}">
+                  ${isDone ? '🏅 완료했어요!' : '⏱️ 약 10분 코스'}
+                </span>
+              </div>
+              <div class="theme-name">${course.title}</div>
+            </div>
+            <div class="theme-words">단어: ${course.previewWords}</div>
+          </div>
+        `;
+      }).join('');
+
+      const html = `
+        <div class="welcome-box">
+          <div class="hero-emoji">🦁</div>
+          <h1 class="welcome-title">안녕! 오늘은 어떤 주제로 놀아볼까?</h1>
+          <p class="welcome-desc">
+            마음에 드는 주제를 하나 골라보세요.<br>
+            틀려도 괜찮아요! 헷갈린 문제는 마지막에 한 번 더 차근차근 확인해 줘요.
+          </p>
+
+          <div class="theme-section-title">
+            <span>🎯 학습할 주제 고르기 (4가지 테마)</span>
+            <span style="font-size:0.82rem; color:#64748b;">완료한 코스: ${completedList.length} / 4</span>
+          </div>
+
+          <div class="theme-grid">
+            ${themeCardsHtml}
+          </div>
+
+          <div class="flow-guide-strip">
+            <span>1️⃣ 그림·소리 단어</span>
+            <span>→</span>
+            <span>2️⃣ 듣기</span>
+            <span>→</span>
+            <span>3️⃣ 이야기 읽기</span>
+            <span>→</span>
+            <span>4️⃣ 문장 조립 & 오답 확인</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    function confirmGoHome() {
+      if (currentMode === 'home') return;
+      renderHome();
+    }
+
+    function startCourse(courseId) {
+      activeCourseId = courseId;
+      currentMode = 'learn';
+      missedSteps = []; // 새 코스 시작 시 오답 바구니 초기화
+      sessionSteps = buildSessionSteps(courseId);
+      currentStepIndex = 0;
+      stars = 0;
+      document.getElementById('starCount').textContent = '0';
+      document.getElementById('progressWrap').style.display = 'block';
+      startTimer();
+      renderCurrentStep();
+    }
+
+    function renderCurrentStep() {
+      // 4단계 문법(인덱스 8)을 마치고 5단계(인덱스 9)로 넘어가는 순간 틀린 문제 반영
+      if (currentStepIndex === 9) {
+        injectMissedStepsIntoFinalStage();
+      }
+
+      if (currentStepIndex >= sessionSteps.length) {
+        renderSummary();
+        return;
+      }
+
+      const step = sessionSteps[currentStepIndex];
+      const total = sessionSteps.length;
+      const pct = Math.round((currentStepIndex / total) * 100);
+
+      document.getElementById('stepLabel').textContent = step.stageName;
+      document.getElementById('stepCounter').textContent = `${currentStepIndex + 1} / ${total}`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      if (step.type === 'vocab') renderVocabStep(step.data);
+      else if (step.type === 'listen') renderListenStep(step.data, step.isRetryReview);
+      else if (step.type === 'read') renderReadStep(step.data, step.isRetryReview);
+      else if (step.type === 'grammar') renderGrammarStep(step.data, step.isRetryReview);
+      else if (step.type === 'session_review') renderSessionReviewStep(step.data);
+    }
+
+    // 안심 복습 상단 배너 생성 헬퍼
+    function getRetryHeaderHtml(isRetryReview) {
+      if (!isRetryReview) return '';
+      return `
+        <div class="gentle-retry-note">
+          <span>💛</span>
+          <span>아까 잠깐 헷갈렸던 문제예요! 이번엔 힌트나 소리를 잘 듣고 맞혀볼까요?</span>
+        </div>
+      `;
+    }
+
+    // [1단계] 어휘 학습 화면
+    function renderVocabStep(item) {
+      const html = `
+        <div>
+          <span class="stage-badge badge-vocab">🍎 그림과 소리로 익히는 단어</span>
+          <div class="question-title">그림이나 스피커 버튼을 눌러 소리를 들어보세요!</div>
+
+          <div class="vocab-card">
+            <div class="vocab-emoji" onclick="speakEnglish('${item.word}', 0.9)" title="클릭하면 소리가 나요!">${item.emoji}</div>
+            <div class="vocab-word">${item.word}</div>
+            <div class="vocab-phonics">${item.phonics}</div>
+            <div class="vocab-meaning">${item.meaning}</div>
+
+            <div class="audio-controls">
+              <button class="btn btn-secondary" onclick="speakEnglish('${item.word}', 0.92)">
+                🔊 단어 듣기
+              </button>
+              <button class="btn btn-soft" onclick="speakEnglish('${item.word}', 0.55)">
+                🐢 아주 천천히 듣기
+              </button>
+              <button class="btn btn-soft" onclick="speakEnglish('${item.example}', 0.88)">
+                💬 예문 듣기
+              </button>
+            </div>
+
+            <div style="margin-top:14px; font-size:0.95rem; color:#475569; font-weight:700;">
+              예문: "${item.example}" <span style="color:#64748b; font-weight:500;">(${item.exampleKo})</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" onclick="completeVocabStep()">
+            소리도 듣고 뜻도 알았어요! 다음으로 👉
+          </button>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+      setTimeout(() => speakEnglish(item.word, 0.9), 250);
+    }
+
+    function completeVocabStep() {
+      addStar(1);
+      currentStepIndex++;
+      renderCurrentStep();
+    }
+
+    // [2단계] 듣기 학습 화면
+    function renderListenStep(q, isRetryReview = false) {
+      const optionsHtml = q.options.map((opt, idx) => `
+        <button class="option-btn" id="opt-${idx}" onclick="checkChoiceAnswer(${idx}, ${opt.correct})">
+          <span class="option-emoji">${opt.emoji}</span>
+          <span>${opt.label}</span>
+        </button>
+      `).join('');
+
+      const html = `
+        <div>
+          <span class="stage-badge ${isRetryReview ? 'badge-retry-pocket' : 'badge-listen'}">
+            ${isRetryReview ? '💛 아까 틀린 듣기 다시 도전' : '🎧 귀 기울여 듣기 놀이'}
+          </span>
+          ${getRetryHeaderHtml(isRetryReview)}
+          <div class="question-title">${q.prompt}</div>
+
+          <div style="display:flex; gap:10px; justify-content:center; margin-bottom:18px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="speakEnglish('${q.audioText}', 0.9)">
+              🔊 다시 듣기
+            </button>
+            <button class="btn btn-soft" onclick="speakEnglish('${q.audioText}', 0.55)">
+              🐢 거북이 속도로 천천히 듣기
+            </button>
+          </div>
+
+          <div class="hint-box" id="hintBox">💡 힌트: ${q.hint}</div>
+          <div class="feedback-banner" id="feedbackBanner"></div>
+
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+
+          <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="goNextStep()">
+            잘했어요! 다음 문제로 👉
+          </button>
+
+          <div class="comfort-bar">
+            <button class="btn-soft" onclick="toggleHint()">💡 힌트 보기 (점수 감점 없어요)</button>
+            <span style="font-size:0.85rem; color:#64748b;">몇 번이든 다시 들어도 돼요!</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+      setTimeout(() => speakEnglish(q.audioText, 0.9), 250);
+    }
+
+    // [3단계] 읽기 학습 화면
+    function renderReadStep(story, isRetryReview = false) {
+      const linesHtml = story.lines.map((line, i) => `
+        <div class="story-line">
+          <div>
+            <div class="story-en">${line.en}</div>
+            <div class="story-ko" id="ko-line-${i}">${line.ko}</div>
+          </div>
+          <button class="btn-soft" onclick="speakEnglish('${line.en.replace(/'/g, "\\'")}', 0.88)">🔊 듣기</button>
+        </div>
+      `).join('');
+
+      const optionsHtml = story.options.map((opt, idx) => `
+        <button class="option-btn" id="opt-${idx}" onclick="checkChoiceAnswer(${idx}, ${opt.correct})">
+          <span class="option-emoji">${opt.emoji}</span>
+          <span>${opt.label}</span>
+        </button>
+      `).join('');
+
+      const html = `
+        <div>
+          <span class="stage-badge ${isRetryReview ? 'badge-retry-pocket' : 'badge-read'}">
+            ${isRetryReview ? '💛 아까 틀린 읽기 다시 도전' : '📖 짧은 이야기 읽기'}
+          </span>
+          ${getRetryHeaderHtml(isRetryReview)}
+          <div class="question-title">${story.title}</div>
+
+          <div class="reading-box">
+            ${linesHtml}
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-soft" onclick="readAllStory()">🔊 전체 이야기 이어서 듣기</button>
+              <button class="btn-soft" onclick="toggleKoreanTranslation()">👀 우리말 뜻 살짝 보기/숨기기</button>
+            </div>
+          </div>
+
+          <div style="font-weight:800; font-size:1.1rem; margin-bottom:12px;">
+            ❓ 문제: ${story.question}
+          </div>
+
+          <div class="hint-box" id="hintBox">💡 힌트: ${story.hint}</div>
+          <div class="feedback-banner" id="feedbackBanner"></div>
+
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+
+          <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="goNextStep()">
+            이야기 읽기 성공! 다음으로 👉
+          </button>
+
+          <div class="comfort-bar">
+            <button class="btn-soft" onclick="toggleHint()">💡 힌트 보기</button>
+            <span style="font-size:0.85rem; color:#64748b;">모르는 문장은 눌러서 들어보세요!</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    function readAllStory() {
+      const story = COURSES[activeCourseId].reading;
+      const fullText = story.lines.map(l => l.en).join(' ');
+      speakEnglish(fullText, 0.85);
+    }
+
+    function toggleKoreanTranslation() {
+      document.querySelectorAll('.story-ko').forEach(el => {
+        el.classList.toggle('visible');
+      });
+    }
+
+    // [4단계] 문법 학습 화면 (단어 블록 조립)
+    function renderGrammarStep(task, isRetryReview = false) {
+      selectedGrammarWords = [];
+      const bankHtml = task.words.map((w, idx) => `
+        <button class="word-chip" id="chip-${idx}" onclick="toggleGrammarChip(${idx}, '${w}')">${w}</button>
+      `).join('');
+
+      const html = `
+        <div>
+          <span class="stage-badge ${isRetryReview ? 'badge-retry-pocket' : 'badge-grammar'}">
+            ${isRetryReview ? '💛 아까 틀린 문장 조립 다시 도전' : '🧩 영어 문장 블록 조립'}
+          </span>
+          ${getRetryHeaderHtml(isRetryReview)}
+          <div class="question-title">${task.instruction}</div>
+
+          <div style="background:#fff4cc; padding:12px 16px; border-radius:16px; text-align:center; font-weight:800; font-size:1.15rem; margin-bottom:14px; color:#8a5a00;">
+            우리말 뜻: "${task.korean}"
+          </div>
+
+          <div class="sentence-slot" id="sentenceSlot">
+            <span style="color:#94a3b8; font-size:0.95rem;">아래 단어 블록을 순서대로 눌러주세요!</span>
+          </div>
+
+          <div class="word-bank">
+            ${bankHtml}
+          </div>
+
+          <div class="hint-box" id="hintBox">💡 힌트: ${task.hint}</div>
+          <div class="feedback-banner" id="feedbackBanner"></div>
+
+          <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <button class="btn btn-soft" style="flex:1;" onclick="resetGrammarSlot()">🔄 다시 놓기</button>
+            <button class="btn btn-primary" style="flex:2;" id="checkGrammarBtn" onclick="checkGrammarAnswer()">✨ 문장 확인하기</button>
+          </div>
+
+          <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="goNextStep()">
+            완벽한 문장이에요! 다음으로 👉
+          </button>
+
+          <div class="comfort-bar">
+            <button class="btn-soft" onclick="toggleHint()">💡 문장 순서 힌트 보기</button>
+            <span style="font-size:0.85rem; color:#64748b;">블록을 다시 누르면 취소돼요!</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    function toggleGrammarChip(idx, word) {
+      const chip = document.getElementById(`chip-${idx}`);
+      const existingPos = selectedGrammarWords.findIndex(item => item.idx === idx);
+
+      if (existingPos > -1) {
+        selectedGrammarWords.splice(existingPos, 1);
+        chip.classList.remove('selected');
+      } else {
+        selectedGrammarWords.push({ idx, word });
+        chip.classList.add('selected');
+        speakEnglish(word.replace('.', ''), 0.95);
+      }
+
+      const slot = document.getElementById('sentenceSlot');
+      if (selectedGrammarWords.length === 0) {
+        slot.innerHTML = `<span style="color:#94a3b8; font-size:0.95rem;">아래 단어 블록을 순서대로 눌러주세요!</span>`;
+      } else {
+        slot.innerHTML = selectedGrammarWords.map(item => `
+          <span class="word-chip selected" style="cursor:default;">${item.word}</span>
+        `).join('');
+      }
+    }
+
+    function resetGrammarSlot() {
+      const currentStep = sessionSteps[currentStepIndex];
+      renderGrammarStep(currentStep.data, currentStep.isRetryReview);
+    }
+
+    function checkGrammarAnswer() {
+      const currentStep = sessionSteps[currentStepIndex];
+      const task = currentStep.data;
+      const userSentence = selectedGrammarWords.map(item => item.word).join(' ');
+      const targetSentence = task.answer.join(' ');
+      const banner = document.getElementById('feedbackBanner');
+
+      if (selectedGrammarWords.length < task.answer.length) {
+        banner.className = 'feedback-banner feedback-gentle show';
+        banner.innerHTML = '😊 아직 선택하지 않은 단어 블록이 남아 있어요! 모두 눌러볼까요?';
+        return;
+      }
+
+      if (userSentence === targetSentence) {
+        banner.className = 'feedback-banner feedback-good show';
+        banner.innerHTML = currentStep.isRetryReview
+          ? `🎉 해냈어요! 아까 헷갈린 문장 "${targetSentence}"을 완벽하게 맞혔어요!`
+          : `🎉 정답이에요! "${targetSentence}" 소리를 들어보세요!`;
+        speakEnglish(targetSentence, 0.9);
+        addStar(2);
+        document.getElementById('checkGrammarBtn').style.display = 'none';
+        document.getElementById('nextBtn').style.display = 'inline-flex';
+      } else {
+        // 1~4단계 도중 오답 시 안심 복습 바구니에 자동 저장
+        if (currentStepIndex < 9) {
+          recordMissedStep(currentStep);
+        }
+        banner.className = 'feedback-banner feedback-gentle show';
+        banner.innerHTML = '🌱 아주 좋은 시도예요! 순서를 살짝만 바꿔서 다시 해볼까요? (힌트를 눌러도 좋아요!)';
+      }
+    }
+
+    // [5단계] 기본 단어 기억 튼튼 확인 (틀린 문제가 3개 미만일 때 나머지 슬롯에 등장)
+    function renderSessionReviewStep(reviewData) {
+      const { target, options, reviewOrder } = reviewData;
+
+      const optionsHtml = options.map((opt, idx) => `
+        <button class="option-btn" id="rev-opt-${idx}" onclick="handleReviewAnswer(${idx}, '${opt.id}', '${target.id}')">
+          <span class="option-emoji">${opt.emoji}</span>
+          <span>${opt.meaning}</span>
+        </button>
+      `).join('');
+
+      const html = `
+        <div>
+          <span class="stage-badge badge-review">🧠 기억 튼튼 확인 (${reviewOrder}/3)</span>
+          <div class="question-title">1단계에서 배운 단어를 다시 한번 확인해 볼까요?</div>
+
+          <div class="vocab-card" style="padding:18px;">
+            <div style="font-size:0.9rem; color:#64748b; font-weight:700; margin-bottom:6px;">
+              이 영어 단어의 뜻은 무엇일까요?
+            </div>
+            <div class="vocab-word">${target.word}</div>
+            <div style="margin-top:10px;">
+              <button class="btn btn-soft" onclick="speakEnglish('${target.word}', 0.9)">🔊 소리 들어보기</button>
+              <button class="btn btn-soft" onclick="speakEnglish('${target.word}', 0.55)">🐢 천천히 듣기</button>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="feedbackBanner"></div>
+
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+
+          <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="goNextStep()">
+            완벽하게 기억했어요! 다음으로 👉
+          </button>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+      setTimeout(() => speakEnglish(target.word, 0.9), 250);
+    }
+
+    function handleReviewAnswer(idx, chosenId, targetId) {
+      const btn = document.getElementById(`rev-opt-${idx}`);
+      const banner = document.getElementById('feedbackBanner');
+
+      if (chosenId === targetId) {
+        btn.classList.add('correct');
+        banner.className = 'feedback-banner feedback-good show';
+        banner.innerHTML = '⭐ 정답이에요! 처음 배운 단어를 끝까지 잘 기억해 냈어요!';
+        addStar(2);
+
+        document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+        document.getElementById('nextBtn').style.display = 'inline-flex';
+      } else {
+        btn.classList.add('retry');
+        banner.className = 'feedback-banner feedback-gentle show';
+        banner.innerHTML = '🐥 괜찮아요! 위에서 소리를 한 번 더 들어보고 다시 골라볼까요?';
+      }
+    }
+
+    // 공통 객관식 정답 체크
+    function checkChoiceAnswer(idx, isCorrect) {
+      const currentStep = sessionSteps[currentStepIndex];
+      const btn = document.getElementById(`opt-${idx}`);
+      const banner = document.getElementById('feedbackBanner');
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        banner.className = 'feedback-banner feedback-good show';
+        banner.innerHTML = currentStep.isRetryReview
+          ? '🌟 와! 아까 헷갈렸던 문제를 이번엔 멋지게 해결했어요!'
+          : '🎉 참 잘했어요! 별을 받았어요!';
+        addStar(2);
+        document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+        document.getElementById('nextBtn').style.display = 'inline-flex';
+      } else {
+        // 1~4단계 도중 오답 시 안심 복습 바구니에 자동 저장
+        if (currentStepIndex < 9) {
+          recordMissedStep(currentStep);
+        }
+        btn.classList.add('retry');
+        banner.className = 'feedback-banner feedback-gentle show';
+        banner.innerHTML = '🤗 아깝다! 한 번 더 생각해 볼까요? 아래 힌트 버튼을 눌러도 돼요!';
+      }
+    }
+
+    function toggleHint() {
+      const hintBox = document.getElementById('hintBox');
+      if (hintBox) hintBox.classList.toggle('show');
+    }
+
+    function goNextStep() {
+      currentStepIndex++;
+      renderCurrentStep();
+    }
+
+    // ==========================================
+    // 6. 학습 완료 및 오늘 배운 단어 복습 카드 화면
+    // ==========================================
+    function renderSummary() {
+      currentMode = 'summary';
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('stepLabel').textContent = '오늘의 10분 코스 완료!';
+      document.getElementById('stepCounter').textContent = '완료 🎉';
+
+      markCourseCompleted(activeCourseId);
+      const course = COURSES[activeCourseId];
+
+      const elapsedSec = startTime ? Math.floor((Date.now() - startTime) / 1000) : 300;
+      const mins = Math.max(1, Math.round(elapsedSec / 60));
+
+      const retrySummaryText = missedSteps.length > 0
+        ? `중간에 헷갈렸던 <strong>${missedSteps.length}문제</strong>도 마지막에 다시 도전해서 모두 해결했어요! 👏`
+        : `모든 문제를 한 번에 척척 해결한 멋진 실력이에요! 🌟`;
+
+      const learnedChipsHtml = course.vocab.map(item => `
+        <div class="learned-item" onclick="speakEnglish('${item.word}', 0.9)" title="누르면 발음이 들려요!">
+          <span>${item.emoji} <strong>${item.word}</strong> (${item.meaning})</span>
+          <span>🔊</span>
+        </div>
+      `).join('');
+
+      const html = `
+        <div class="summary-card">
+          <div class="medal">🏆</div>
+          <h2 style="font-size:1.55rem; font-weight:900; color:#1e3799; margin-bottom:8px;">
+            [${course.title}] 코스 대성공!
+          </h2>
+          <p style="color:#475569; font-size:0.96rem; line-height:1.6;">
+            혼자서 약 <strong>${mins}분</strong> 동안 듣기, 읽기, 단어, 문장을 모두 해냈어요!<br>
+            ${retrySummaryText}<br>
+            모은 별: <strong style="color:#d97706;">⭐ ${stars}개</strong>
+          </p>
+
+          <div class="learned-words-box">
+            <div style="font-weight:800; color:#334155; font-size:0.95rem;">
+              ✨ 오늘 익힌 단어 카드 (눌러서 소리 다시 듣기)
+            </div>
+            <div class="word-chip-list">
+              ${learnedChipsHtml}
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-primary" onclick="renderHome()">
+              🌈 다른 주제 코스 고르러 가기
+            </button>
+            <button class="btn btn-soft" onclick="startCourse('${activeCourseId}')">
+              🔁 이 주제 한 번 더 복습하기
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('appContent').innerHTML = html;
+    }
+
+    // 부담 완화 모달 열기/닫기
+    function openCalmModal() {
+      document.getElementById('calmModal').classList.add('open');
+    }
+
+    function closeCalmModal() {
+      document.getElementById('calmModal').classList.remove('open');
+    }
+
+    // 초기 실행
+    renderHome();
+  </script>
+</body>
+</html>
